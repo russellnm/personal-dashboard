@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ── DESIGN TOKENS ─────────────────────────────────────────── */
+        :root {
+            --blue-50:  #eff6ff;
+            --blue-100: #dbeafe;
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+            --blue-700: #1d4ed8;
+
+            --slate-50:  #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+
+            --green-100: #dcfce7;
+            --green-600: #16a34a;
+            --green-700: #15803d;
+
+            --red-100:   #fee2e2;
+            --red-500:   #ef4444;
+            --red-600:   #dc2626;
+
+            --amber-100: #fef3c7;
+            --amber-700: #b45309;
+
+            --shadow-sm: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+            --shadow-md: 0 4px 16px rgba(15,23,42,0.08), 0 2px 6px rgba(15,23,42,0.05);
+            --shadow-lg: 0 12px 40px rgba(15,23,42,0.12), 0 4px 12px rgba(15,23,42,0.06);
+            --shadow-xl: 0 24px 60px rgba(15,23,42,0.16);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+
+            --font-display: 'Outfit', sans-serif;
+            --font-body:    'DM Sans', sans-serif;
+        }
+
+        /* ── RESET & BASE ──────────────────────────────────────────── */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 15px;
+            color: var(--slate-700);
+            background: url('gradient.png') center/cover no-repeat fixed;
+            min-height: 100vh;
+            padding: 36px 24px 60px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            max-width: 1120px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* ── DASHBOARD HEADER ──────────────────────────────────────── */
+        .dash-header {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--radius-xl);
+            padding: 28px 36px;
+            border: 1px solid var(--slate-100);
+            box-shadow: var(--shadow-md);
+        }
+
+        .dash-header-left h1 {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--slate-800);
+            letter-spacing: -0.5px;
+        }
+
+        .dash-header-left p {
+            font-size: 13px;
+            color: var(--slate-400);
+            margin-top: 3px;
+            font-weight: 400;
+        }
+
+        /* ── SHARED CARD ──────────────────────────────────────────── */
+        .card {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            padding: 36px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--slate-100);
+            transition: box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--slate-800);
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title .icon { font-size: 18px; line-height: 1; }
+
+        /* ── TOP ROW ──────────────────────────────────────────────── */
+        .top-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        /* ── PROFILE CARD ─────────────────────────────────────────── */
+        .profile-card .section-title { margin-bottom: 24px; }
+
+        .profile-info { display: flex; flex-direction: column; gap: 10px; }
+
+        .info-item {
+            padding: 13px 16px;
+            background: var(--slate-50);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--slate-100);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .info-item:hover {
+            background: var(--blue-50);
+            border-color: var(--blue-100);
+            transform: translateX(4px);
+        }
+
+        .info-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--slate-400);
+            margin-bottom: 3px;
+            font-family: var(--font-display);
+        }
+
+        .info-value {
+            font-size: 15px;
+            color: var(--slate-800);
+            font-weight: 500;
+        }
+
+        .empty-state {
+            color: var(--slate-300);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .color-preview {
+            width: 100%;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            margin-top: 8px;
+            border: 1px solid var(--slate-200);
+            transition: transform 0.2s ease;
+        }
+
+        .color-preview:hover { transform: scaleX(1.01); }
+
+        .profile-meta {
+            text-align: center;
+            font-size: 11px;
+            color: var(--slate-400);
+            margin-top: 14px;
+            font-style: italic;
+        }
+
+        /* ── UPDATE FORM ──────────────────────────────────────────── */
+        .input-form .section-title { margin-bottom: 24px; }
+
+        .form-group { margin-bottom: 16px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--slate-600);
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            font-family: var(--font-display);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-family: var(--font-body);
+            color: var(--slate-800);
+            background: var(--slate-50);
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--blue-500);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+        }
+
+        .form-group input.input-error {
+            border-color: var(--red-600);
+            box-shadow: 0 0 0 3px rgba(220,38,38,0.1);
+        }
+
+        .form-group input.input-success { border-color: var(--green-600); }
+
+        .form-group input[type="color"] {
+            height: 46px;
+            cursor: pointer;
+            padding: 5px 8px;
+        }
+
+        .field-error {
+            display: none;
+            color: var(--red-600);
+            font-size: 12px;
+            margin-top: 5px;
+            padding: 5px 10px;
+            background: var(--red-100);
+            border-radius: var(--radius-sm);
+        }
+
+        .field-error.visible { display: block; }
+
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            background: var(--blue-600);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: var(--font-display);
+            cursor: pointer;
+            letter-spacing: 0.2px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-700);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(37,99,235,0.35);
+        }
+
+        .btn-primary:active { transform: translateY(0); }
+
+        /* ── TASK MANAGER ─────────────────────────────────────────── */
+        .task-manager-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .task-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .stat-badge {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: var(--font-display);
+        }
+
+        .stat-total   { background: var(--slate-100); color: var(--slate-600); }
+        .stat-pending { background: var(--amber-100); color: var(--amber-700); }
+        .stat-done    { background: var(--green-100); color: var(--green-700); }
+
+        .task-input-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .task-input-row input[type="text"] {
+            flex: 1;
+            min-width: 180px;
+            padding: 10px 14px;
+            border: 1.5px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-family: var(--font-body);
+            background: var(--slate-50);
+            color: var(--slate-800);
+            transition: all 0.2s ease;
+        }
+
+        .task-input-row input[type="text"]:focus {
+            outline: none;
+            border-color: var(--blue-500);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+        }
+
+        .task-input-row select,
+        .task-controls select {
+            padding: 10px 12px;
+            border: 1.5px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-family: var(--font-body);
+            background: var(--slate-50);
+            color: var(--slate-700);
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+        .task-input-row select:focus,
+        .task-controls select:focus {
+            outline: none;
+            border-color: var(--blue-500);
+        }
+
+        .btn-add-task {
+            padding: 10px 20px;
+            background: var(--blue-600);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: var(--font-display);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-add-task:hover {
+            background: var(--blue-700);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+        }
+
+        #taskError {
+            display: none;
+            color: var(--red-600);
+            font-size: 12px;
+            margin-bottom: 10px;
+            padding: 6px 12px;
+            background: var(--red-100);
+            border-radius: var(--radius-sm);
+        }
+
+        #taskError.visible { display: block; }
+
+        .task-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .task-controls label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--slate-400);
+            font-family: var(--font-display);
+        }
+
+        .btn-outline {
+            padding: 7px 14px;
+            border: 1.5px solid var(--slate-200);
+            background: white;
+            color: var(--slate-600);
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            font-weight: 600;
+            font-family: var(--font-display);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline:first-of-type { margin-left: auto; }
+
+        .btn-outline:hover {
+            border-color: var(--blue-500);
+            color: var(--blue-600);
+            background: var(--blue-50);
+        }
+
+        .task-list { display: flex; flex-direction: column; gap: 8px; min-height: 60px; }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--slate-50);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--slate-100);
+            border-left: 3px solid var(--blue-500);
+            transition: all 0.2s ease;
+            animation: fadeUp 0.2s ease;
+        }
+
+        .task-item:hover {
+            background: var(--blue-50);
+            border-color: var(--blue-100);
+            border-left-color: var(--blue-600);
+            transform: translateX(3px);
+        }
+
+        .task-item.done { border-left-color: var(--green-600); opacity: 0.65; }
+
+        .task-item.done .task-title {
+            text-decoration: line-through;
+            color: var(--slate-400);
+        }
+
+        .priority-badge {
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            font-family: var(--font-display);
+            white-space: nowrap;
+        }
+
+        .priority-high   { background: var(--red-100);   color: #9b1c1c; }
+        .priority-medium { background: var(--amber-100);  color: var(--amber-700); }
+        .priority-low    { background: var(--green-100);  color: var(--green-700); }
+
+        .task-checkbox {
+            width: 16px; height: 16px;
+            cursor: pointer;
+            accent-color: var(--blue-600);
+            flex-shrink: 0;
+        }
+
+        .task-title { flex: 1; font-size: 14px; color: var(--slate-700); word-break: break-word; }
+        .task-date  { font-size: 11px; color: var(--slate-400); white-space: nowrap; font-family: var(--font-display); }
+
+        .btn-delete-task {
+            background: none;
+            border: none;
+            color: var(--slate-300);
+            font-size: 14px;
+            cursor: pointer;
+            padding: 3px 6px;
+            border-radius: 6px;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+
+        .btn-delete-task:hover { color: var(--red-600); background: var(--red-100); }
+
+        .task-empty {
+            text-align: center;
+            color: var(--slate-300);
+            font-style: italic;
+            padding: 30px 0;
+            font-size: 14px;
+        }
+
+        /* ── MODAL ────────────────────────────────────────────────── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            max-width: 540px;
+            width: 90%;
+            box-shadow: var(--shadow-xl);
+            animation: fadeUp 0.2s ease;
+        }
+
+        .modal h3 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--slate-800);
+            margin-bottom: 6px;
+        }
+
+        .modal p { font-size: 13px; color: var(--slate-400); margin-bottom: 14px; }
+
+        .modal textarea {
+            width: 100%;
+            height: 200px;
+            padding: 12px;
+            border: 1.5px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--slate-700);
+            resize: vertical;
+            transition: border-color 0.2s ease;
+        }
+
+        .modal textarea:focus { outline: none; border-color: var(--blue-500); }
+
+        .modal-actions { display: flex; gap: 10px; margin-top: 14px; justify-content: flex-end; }
+
+        .btn-modal-close {
+            padding: 9px 20px;
+            border: 1.5px solid var(--slate-200);
+            background: white;
+            color: var(--slate-600);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: var(--font-display);
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-modal-close:hover { background: var(--slate-50); }
+
+        .btn-modal-import {
+            padding: 9px 20px;
+            background: var(--blue-600);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: var(--font-display);
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-modal-import:hover { background: var(--blue-700); }
+
+        /* =============================================================
+           ── MARKET DATA VIEWER ──────────────────────────────────────
+           ============================================================= */
+
+        .api-viewer.card:hover { transform: translateY(-2px); }
+
+        .api-viewer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .api-viewer-header .section-title { margin-bottom: 0; }
+
+        /* Last-updated timestamp */
+        .api-timestamp {
+            font-size: 11px;
+            color: var(--slate-400);
+            font-family: var(--font-display);
+            font-style: italic;
+        }
+
+        .btn-reload {
+            padding: 7px 16px;
+            border: 1.5px solid var(--slate-200);
+            background: white;
+            color: var(--slate-600);
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            font-weight: 600;
+            font-family: var(--font-display);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-reload:hover { border-color: var(--blue-500); color: var(--blue-600); background: var(--blue-50); }
+        .btn-reload:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* Pill tab switcher */
+        .api-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background: var(--slate-100);
+            border-radius: var(--radius-md);
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .api-tab {
+            flex: 1;
+            padding: 9px 14px;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: var(--font-display);
+            color: var(--slate-500);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .api-tab.active { background: white; color: var(--blue-600); box-shadow: var(--shadow-sm); }
+        .api-tab:not(.active):hover { color: var(--slate-700); }
+
+        /* Loading */
+        .api-loading { display: none; text-align: center; padding: 50px 0; color: var(--slate-400); font-size: 14px; }
+        .api-loading.visible { display: block; }
+
+        .spinner {
+            display: inline-block;
+            width: 26px;
+            height: 26px;
+            border: 2.5px solid var(--slate-200);
+            border-top-color: var(--blue-500);
+            border-radius: 50%;
+            animation: spin 0.65s linear infinite;
+            margin-bottom: 12px;
+        }
+
+        /* Error */
+        .api-error {
+            display: none;
+            padding: 16px 20px;
+            background: var(--red-100);
+            border-radius: var(--radius-md);
+            color: #9b1c1c;
+            font-size: 13px;
+            text-align: center;
+            border: 1px solid #fecaca;
+        }
+
+        .api-error.visible { display: block; }
+
+        /* Empty */
+        .api-empty { display: none; text-align: center; color: var(--slate-300); font-style: italic; padding: 40px 0; font-size: 14px; }
+        .api-empty.visible { display: block; }
+
+        /* ── CRYPTO CARD GRID ──────────────────────────────────────── */
+        .api-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 12px;
+        }
+
+        /* Each coin card */
+        .api-card {
+            background: var(--slate-50);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--slate-100);
+            overflow: hidden;
+            transition: all 0.2s ease;
+            animation: fadeUp 0.2s ease;
+        }
+
+        .api-card:hover {
+            background: #fff;
+            border-color: var(--slate-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Header row — always visible */
+        .api-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Coin logo image */
+        .api-card-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: var(--slate-200);
+        }
+
+        /* Fallback initials when image fails */
+        .api-card-avatar-fallback {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        /* Name + symbol block */
+        .api-card-info { flex: 1; min-width: 0; }
+
+        .api-card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--slate-800);
+            font-family: var(--font-display);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .api-card-symbol {
+            font-size: 11px;
+            color: var(--slate-400);
+            font-family: var(--font-display);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 1px;
+        }
+
+        /* Price + change block (right side of header) */
+        .api-card-price-block {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .api-card-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--slate-800);
+            font-family: var(--font-display);
+            letter-spacing: -0.3px;
+        }
+
+        /* 24h change badge */
+        .change-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            font-family: var(--font-display);
+            margin-top: 3px;
+        }
+
+        .change-up   { background: var(--green-100); color: var(--green-700); }
+        .change-down { background: var(--red-100);   color: var(--red-600); }
+        .change-flat { background: var(--slate-100); color: var(--slate-500); }
+
+        /* Controls row (star + chevron) */
+        .api-card-controls {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            margin-left: 4px;
+        }
+
+        .btn-favorite {
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            transition: transform 0.15s ease;
+            line-height: 1;
+            color: var(--slate-300);
+        }
+
+        .btn-favorite:hover    { transform: scale(1.25); color: #f59e0b; }
+        .btn-favorite.favorited { color: #f59e0b; }
+
+        .api-card-chevron {
+            font-size: 10px;
+            color: var(--slate-400);
+            transition: transform 0.2s ease;
+            padding: 4px;
+        }
+
+        .api-card.expanded .api-card-chevron { transform: rotate(180deg); }
+
+        /* ── DETAIL PANEL ──────────────────────────────────────────── */
+        .api-card-detail {
+            display: none;
+            padding: 12px 16px 14px 16px;
+            border-top: 1px solid var(--slate-100);
+            animation: fadeUp 0.15s ease;
+        }
+
+        .api-card.expanded .api-card-detail { display: block; }
+
+        /* Two-column detail grid */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 16px;
+        }
+
+        .detail-cell { display: flex; flex-direction: column; gap: 2px; }
+
+        .detail-label {
+            font-family: var(--font-display);
+            font-weight: 600;
+            color: var(--slate-400);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .detail-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--slate-700);
+            font-family: var(--font-display);
+        }
+
+        /* ── FAVORITES BAR ─────────────────────────────────────────── */
+        .api-favorites-bar {
+            display: none;
+            margin-bottom: 16px;
+            padding: 10px 14px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            color: var(--amber-700);
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .api-favorites-bar.visible { display: flex; }
+
+        .api-favorites-bar strong {
+            font-family: var(--font-display);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .fav-tag {
+            background: #fde68a;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            font-family: var(--font-display);
+            color: #78350f;
+        }
+
+        /* ── SAVE STATUS ───────────────────────────────────────────── */
+        .api-save-status {
+            margin-top: 16px;
+            padding: 9px 14px;
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            font-weight: 600;
+            font-family: var(--font-display);
+            display: none;
+        }
+
+        .api-save-status.visible { display: block; }
+        .api-save-status.saving  { background: #e0f2fe; color: #0369a1; }
+        .api-save-status.saved   { background: var(--green-100); color: var(--green-700); }
+        .api-save-status.error   { background: var(--red-100); color: #9b1c1c; }
+
+        /* ── ANIMATIONS ───────────────────────────────────────────── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(120%); opacity: 0; }
+            to   { transform: translateX(0);    opacity: 1; }
+        }
+
+        @keyframes slideOutRight {
+            from { transform: translateX(0);    opacity: 1; }
+            to   { transform: translateX(120%); opacity: 0; }
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── RESPONSIVE ───────────────────────────────────────────── */
+        @media (max-width: 768px) {
+            body { padding: 20px 16px 40px; }
+            .top-row { grid-template-columns: 1fr; }
+            .task-manager-header { flex-direction: column; align-items: flex-start; }
+            .btn-outline:first-of-type { margin-left: 0; }
+            .api-viewer-header { flex-direction: column; align-items: flex-start; }
+            .api-results { grid-template-columns: 1fr; }
+            .card { padding: 24px; }
+            .dash-header { padding: 20px 24px; }
+            .detail-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ── Dashboard Header ─────────────────────────────────── -->
+        <header class="dash-header">
+            <div class="dash-header-left">
+                <h1>Personal Dashboard</h1>
+                <p>Manage your profile, tasks, and live market data in one centralized hub.</p>
+            </div>
+        </header>
+
+        <!-- ── Top Row: Profile + Form ──────────────────────────── -->
+        <div class="top-row">
+
+            <section class="card profile-card">
+                <h2 class="section-title"><span class="icon">&#128100;</span> Profile Card</h2>
+                <div class="profile-info">
+                    <div class="info-item">
+                        <div class="info-label">Name</div>
+                        <div class="info-value" id="displayName"><span class="empty-state">Enter your name</span></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Email</div>
+                        <div class="info-value" id="displayEmail"><span class="empty-state">Enter your email</span></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Favorite Color</div>
+                        <div class="info-value" id="displayColor"><span class="empty-state">Choose a color</span></div>
+                        <div class="color-preview" id="colorPreview" style="background-color: #e2e8f0;"></div>
+                    </div>
+                </div>
+                <p class="profile-meta" id="profileMeta"></p>
+            </section>
+
+            <section class="card input-form">
+                <h2 class="section-title"><span class="icon">&#9998;</span> Update Profile</h2>
+                <form id="userForm" novalidate>
+                    <div class="form-group">
+                        <label for="userName">Full Name</label>
+                        <input type="text" id="userName" placeholder="Enter your full name" autocomplete="name">
+                        <div class="field-error" id="nameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Email Address</label>
+                        <input type="email" id="userEmail" placeholder="your.email@example.com" autocomplete="email">
+                        <div class="field-error" id="emailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="userColor">Favorite Color</label>
+                        <input type="color" id="userColor" value="#2563eb" title="Pick your favorite color">
+                    </div>
+                    <button type="submit" class="btn-primary">Save Profile</button>
+                </form>
+            </section>
+
+        </div>
+
+        <!-- ── Task Manager ──────────────────────────────────────── -->
+        <section class="card task-manager">
+            <div class="task-manager-header">
+                <h2 class="section-title"><span class="icon">&#128203;</span> Task Manager</h2>
+                <div class="task-stats" id="taskStats">
+                    <span class="stat-badge stat-total">Total: 0</span>
+                    <span class="stat-badge stat-pending">Pending: 0</span>
+                    <span class="stat-badge stat-done">Done: 0</span>
+                </div>
+            </div>
+
+            <div class="task-input-row">
+                <input type="text" id="taskInput" placeholder="Add a new task..." maxlength="100" aria-label="New task title">
+                <select id="taskPriority" title="Set task priority" aria-label="Task priority">
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="low">Low</option>
+                </select>
+                <button class="btn-add-task" id="addTaskBtn">+ Add</button>
+            </div>
+            <div id="taskError"></div>
+
+            <div class="task-controls">
+                <label for="filterStatus">Filter:</label>
+                <select id="filterStatus" aria-label="Filter tasks by status">
+                    <option value="all">All</option>
+                    <option value="pending">Pending</option>
+                    <option value="done">Done</option>
+                </select>
+                <label for="sortBy">Sort:</label>
+                <select id="sortBy" aria-label="Sort tasks">
+                    <option value="date">Newest First</option>
+                    <option value="priority">By Priority</option>
+                    <option value="alpha">A – Z</option>
+                </select>
+                <button class="btn-outline" id="exportBtn">Export JSON</button>
+                <button class="btn-outline" id="importBtn">Import JSON</button>
+            </div>
+
+            <div class="task-list" id="taskList">
+                <p class="task-empty">No tasks yet — add one above.</p>
+            </div>
+        </section>
+
+        <!-- ── Market Data Viewer ────────────────────────────────── -->
+        <section class="card api-viewer">
+            <div class="api-viewer-header">
+                <div>
+                    <h2 class="section-title"><span class="icon">&#128200;</span> Crypto Market Data</h2>
+                    <p class="api-timestamp" id="apiTimestamp">via CoinGecko API</p>
+                </div>
+                <button class="btn-reload" id="apiReloadBtn" title="Reload market data">&#8635; Refresh</button>
+            </div>
+
+            <div class="api-tabs" role="tablist" aria-label="Market data view">
+                <button class="api-tab active" id="tabUsers" role="tab" aria-selected="true">&#128176; Top Coins</button>
+                <button class="api-tab"        id="tabPosts" role="tab" aria-selected="false">&#128293; Trending</button>
+            </div>
+
+            <div class="api-favorites-bar" id="apiFavoritesBar" aria-live="polite">
+                <strong>&#9733; Watchlist:</strong>
+                <span id="apiFavoriteTags"></span>
+            </div>
+
+            <div class="api-loading" id="apiLoading" aria-live="polite">
+                <div class="spinner"></div>
+                <p>Fetching live market data...</p>
+            </div>
+
+            <div class="api-error"  id="apiError"  role="alert"></div>
+            <div class="api-empty"  id="apiEmpty">No results found.</div>
+            <div class="api-results" id="apiResults" aria-label="Market data results"></div>
+            <div class="api-save-status" id="apiSaveStatus" aria-live="polite"></div>
+        </section>
+
+    </div>
+
+    <!-- ── JSON Modal ────────────────────────────────────────────── -->
+    <div class="modal-overlay" id="jsonModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <h3 id="modalTitle">Tasks (JSON)</h3>
+            <p>Paste valid JSON below. Importing will replace your current task list.</p>
+            <textarea id="jsonInput" aria-label="JSON data"
+                placeholder='[{"id":1,"title":"Sample task","priority":"high","status":"pending","createdAt":"..."}]'
+            ></textarea>
+            <div class="modal-actions">
+                <button class="btn-modal-close"  id="modalClose">Cancel</button>
+                <button class="btn-modal-import" id="modalImport">Import</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard_project.js"></script>
+</body>
+</html>
